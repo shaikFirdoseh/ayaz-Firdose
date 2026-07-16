@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Love Stats ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    text-align:center;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#bbb;
+    margin-bottom:35px;
+}
+
+.progress{
+    width:100%;
+    height:18px;
+    background:#2b2b2b;
+    border-radius:50px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    background:#ff4d88;
+    transition:width 2s ease;
+}
+
+.stat{
+    margin:28px 0;
+    display:none;
+}
+
+.result{
+    margin-top:40px;
+    font-size:28px;
+    line-height:1.6;
+    display:none;
+    animation:fadeIn 1.5s ease forwards;
+}
+
+.small{
+    font-size:18px;
+    color:#ddd;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation:float 6s linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Loading Love Stats...</h1>
+<p class="subtitle">Please wait ❤️</p>
+
+<div class="progress">
+    <div class="fill" id="loadingBar"></div>
+</div>
+
+<div class="stat" id="his">
+    <h2>His Love ❤️</h2>
+    <div class="progress">
+        <div class="fill" id="hisBar"></div>
+    </div>
+    <p>10 / 10</p>
+</div>
+
+<div class="stat" id="mine">
+    <h2>Mine ❤️</h2>
+    <div class="progress">
+        <div class="fill" id="myBar"></div>
+    </div>
+    <p>100 / 100</p>
+</div>
+
+<div class="result" id="result">
+    <div>You loved me.</div>
+    <div><strong>I loved you more. ❤️</strong></div>
+    <br>
+    <div class="small">
+        If your love is Level 10,<br>
+        mine will always be Level 100.
+    </div>
+</div>
+
+</div>
+
+<script>
+
+const loading=document.getElementById("loadingBar");
+const his=document.getElementById("his");
+const mine=document.getElementById("mine");
+const result=document.getElementById("result");
+
+setTimeout(()=>{
+    loading.style.width="100%";
+},300);
+
+setTimeout(()=>{
+    his.style.display="block";
+    document.getElementById("hisBar").style.width="100%";
+},2600);
+
+setTimeout(()=>{
+    mine.style.display="block";
+    document.getElementById("myBar").style.width="100%";
+},5200);
+
+setTimeout(()=>{
+    result.style.display="block";
+},7600);
+
+// Floating Hearts
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(18+Math.random()*24)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},350);
+
+</script>
+
+</body>
+</html>
